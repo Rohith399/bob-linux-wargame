@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>BOB'S LINUX WARGAME — Levels 0 to 100 (Black & White Edition)</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="wargame-app">
+
+    <!-- Top Navigation Header -->
+    <header id="header-bar">
+      <div class="header-left">
+        <div class="brand-title">BOB // LINUX WARGAME</div>
+        <div class="level-badge" id="level-badge">LEVEL 0</div>
+        <div class="category-badge" id="category-badge">FOUNDATIONS</div>
+      </div>
+
+      <div class="header-center">
+        <div class="pass-submit-box">
+          <span class="pass-label">KEY FOR NEXT LEVEL:</span>
+          <input type="text" id="pass-input" placeholder="Paste password here to unlock next level..." autocomplete="off" spellcheck="false" />
+          <button id="btn-submit-pass" class="btn btn-primary">SUBMIT KEY ↵</button>
+          <span id="auth-feedback" class="auth-feedback"></span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-hint" class="btn btn-outline" title="Show Level Hint">💡 HINT</button>
+        <button id="btn-level-select" class="btn btn-outline" title="View Levels 0 to 100">🗺️ LEVELS [0-100]</button>
+        <button id="btn-cheatsheet" class="btn btn-outline" title="Linux Manual">📖 CHEATSHEET</button>
+        <button id="btn-sound" class="btn btn-outline" title="Toggle Sound">AUDIO: ON</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="main-content">
+
+      <!-- Level Briefing & Intel Panel -->
+      <section id="intel-panel">
+        <div class="intel-header">
+          <h2 id="level-title">Level 0 -> Level 1: Welcome to the Terminal</h2>
+        </div>
+        <p id="level-desc" class="intel-desc">The goal of this level is to read the 'readme.txt' file located in the home directory to find the password for Level 1.</p>
+
+        <div class="intel-section">
+          <div class="intel-label">COMMANDS TO USE & LEARN:</div>
+          <div id="commands-list" class="commands-chips">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="intel-section">
+          <div class="intel-label">HINTS & TACTICAL INTEL:</div>
+          <ul id="hints-list" class="hints-list">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- Black & White Terminal View -->
+      <section id="terminal-view">
+        <div class="terminal-bar">
+          <div class="term-status-left">
+            <span class="term-dot"></span>
+            <span class="term-host">level0@bob: <span id="term-cwd">~</span> (bash)</span>
+          </div>
+          <div class="term-help-text">Type <kbd>help</kbd> for commands, <kbd>man &lt;cmd&gt;</kbd> for manuals, <kbd>TAB</kbd> to autocomplete.</div>
+        </div>
+
+        <div id="terminal-body" class="terminal-body">
+          <div id="terminal-output" class="terminal-output">
+            <!-- Terminal history printed here -->
+          </div>
+
+          <div class="terminal-input-row">
+            <span id="term-prompt" class="term-prompt">level0@bob:~$ </span>
+            <input type="text" id="term-input" autocomplete="off" spellcheck="false" autofocus />
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Levels Modal (0 to 100 Grid) -->
+    <div id="modal-levels" class="modal-layer hidden">
+      <div class="modal-box">
+        <div class="modal-top">
+          <h3>🗺️ WARGAME SECTOR DIRECTORY (LEVELS 0 TO 100)</h3>
+          <button id="btn-close-levels" class="btn btn-outline btn-sm">✕ CLOSE</button>
+        </div>
+        <p class="modal-sub">Click on any unlocked level to instantly switch your active sandbox session.</p>
+        <div id="levels-grid" class="levels-grid">
+          <!-- Dynamically populated with 101 level cards -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Cheatsheet Modal -->
+    <div id="modal-cheatsheet" class="modal-layer hidden">
+      <div class="modal-box modal-wide">
+        <div class="modal-top">
+          <h3>📖 LINUX COMMAND LINE MANUAL & REFERENCE</h3>
+          <button id="btn-close-cheatsheet" class="btn btn-outline btn-sm">✕ CLOSE</button>
+        </div>
+        <div class="cheatsheet-grid">
+          <div class="cheat-col">
+            <h4>📁 NAVIGATION & INSPECTION</h4>
+            <ul>
+              <li><code>pwd</code> : Print current working directory path</li>
+              <li><code>ls</code> / <code>ls -la</code> : List files with hidden (<code>.file</code>) & permissions</li>
+              <li><code>cd &lt;dir&gt;</code> : Change directory (e.g. <code>cd ~</code>, <code>cd ..</code>, <code>cd inhere</code>)</li>
+              <li><code>cat &lt;file&gt;</code> : Display file contents</li>
+              <li><code>cat ./-</code> : Read file named with a dash (<code>-</code>)</li>
+              <li><code>cat "file with spaces"</code> : Read file containing spaces</li>
+              <li><code>file &lt;file&gt;</code> : Determine file format / encoding (ASCII, binary, etc.)</li>
+              <li><code>find &lt;path&gt; -size 1033c</code> : Find files matching exact size/criteria</li>
+            </ul>
+          </div>
+
+          <div class="cheat-col">
+            <h4>🔍 TEXT PROCESSING & FILTERING</h4>
+            <ul>
+              <li><code>grep "keyword" &lt;file&gt;</code> : Search for matching lines</li>
+              <li><code>grep -i "key" &lt;file&gt;</code> : Case-insensitive search</li>
+              <li><code>sort &lt;file&gt;</code> : Sort lines alphabetically</li>
+              <li><code>uniq -u</code> : Filter and print only unique lines (must sort first)</li>
+              <li><code>strings &lt;file&gt;</code> : Extract readable ASCII strings from binary</li>
+              <li><code>diff fileA fileB</code> : Display differences between two files</li>
+            </ul>
+          </div>
+
+          <div class="cheat-col">
+            <h4>🔐 ENCODING, CIPHERS & ARCHIVES</h4>
+            <ul>
+              <li><code>base64 -d &lt;file&gt;</code> : Decode base64 encoded string</li>
+              <li><code>tr 'A-Za-z' 'N-ZA-Mn-za-m' &lt; file</code> : ROT13 Caesar cipher decode</li>
+              <li><code>xxd -r &lt;file&gt;</code> : Convert hex dump back into plain text</li>
+              <li><code>tar -xzf &lt;file.tar.gz&gt;</code> : Extract gzipped tar archive</li>
+            </ul>
+          </div>
+
+          <div class="cheat-col">
+            <h4>🌐 NETWORKING, PROCESSES & AUTH</h4>
+            <ul>
+              <li><code>nc localhost &lt;port&gt;</code> : Netcat TCP socket connection</li>
+              <li><code>curl http://&lt;url&gt;</code> : Make HTTP requests / fetch endpoints</li>
+              <li><code>openssl s_client -connect host:port</code> : Query SSL/TLS service</li>
+              <li><code>env</code> / <code>printenv</code> : Display active environment variables</li>
+              <li><code>submit &lt;password&gt;</code> : Submit discovered password for next level</li>
+              <li><code>ssh levelX &lt;password&gt;</code> : Login to target level</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Clear Modal -->
+    <div id="modal-level-clear" class="modal-layer hidden">
+      <div class="modal-box modal-clear">
+        <h2 id="modal-clear-title">LEVEL COMPLETE!</h2>
+        <p id="modal-clear-desc">You discovered the secret key and unlocked the next level!</p>
+        <div class="key-display-box">
+          <span class="key-label">DISCOVERED PASSWORD:</span>
+          <code id="modal-clear-pass" class="key-code"></code>
+        </div>
+        <button id="btn-next-level-modal" class="btn btn-primary" style="width: 100%; padding: 12px 0;">PROCEED TO NEXT LEVEL ▶</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/levels_data.js"></script>
+  <script src="js/wargame_engine.js"></script>
+</body>
+</html>
